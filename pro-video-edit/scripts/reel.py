@@ -78,7 +78,7 @@ HARD = np.clip((np.arange(256) - 22) * 1.18, 0, 255).astype(np.uint8)  # a cut-o
 GRADES = {  # small, safe looks; heavier colour work belongs in 04-colour-consistency
     'none': '', 'warm': 'colorbalance=rm=.04:bm=-.05:rh=.03:bh=-.03,eq=contrast=1.05:saturation=1.06',
     'mono-dim': 'hue=s=0,eq=contrast=1.12:brightness=-0.08', 'dim': 'eq=brightness=-0.10:saturation=.85',
-    'punch': 'eq=contrast=1.08:saturation=1.12', 'cool': 'colorbalance=bm=.05:rm=-.03,eq=contrast=1.05',
+    'punch': 'eq=contrast=1.08:saturation=1.12', 'sunny': 'colorbalance=rm=.03:gm=.01:bm=-.03:rh=.02:bh=-.02,eq=brightness=.03:contrast=1.06:saturation=1.16:gamma=1.04', 'cool': 'colorbalance=bm=.05:rm=-.03,eq=contrast=1.05',
 }
 
 

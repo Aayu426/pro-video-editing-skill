@@ -6,7 +6,8 @@
   python bg_replace.py talk.mp4 -o talk_bg.mp4               whole clip (runs matte.py first if there is no matte)
   python bg_replace.py photo.jpg -o photo_bg.jpg --bg room.jpg
 
---bg  auto | a room name (oak-day night-brick burgundy amber-lamp cream-soft slate) | photo or video of a room | #RRGGBB | blur
+--bg  auto | a room name (oak-day night-brick burgundy amber-lamp cream-soft slate, or the bright ones: butter sunny-coral mint-pop lilac-sun sky-pop) | photo or video of a room | #RRGGBB | blur
+--mood bright   with --bg auto, pick from the five bright rooms instead: a loud wall in the colour opposite the clothes, for launches, fests and happy reels
 A real or generated photo of a room beats the drawn rooms: pass it with --bg and it is blurred to the right depth.
 The choice rules come from ten outfit/set pairs in the reference reels (nine with sampled colours), see references/11-background-from-outfit.md.
 """
@@ -63,6 +64,19 @@ def choose(rgb):
     return dict(room=r, why=w, outfit=hexs(rgb), family=fam, L=round(L, 1))
 
 
+def choose_bright(rgb):
+    """Bright room and reason: the wall takes the colour opposite the clothes on the wheel, light enough to stay cheerful."""
+    L, a, b = lab(rgb); C = (a * a + b * b) ** .5; h = np.degrees(np.arctan2(b, a)) % 360
+    fam = 'neutral' if C < 11 else 'red' if h < 40 or h > 340 else 'earth' if h < 100 else 'green' if h < 185 else 'blue' if h < 300 else 'violet'
+    if fam == 'blue': r, w = 'butter', 'blue or navy on butter yellow: opposite hues, the person comes forward'
+    elif fam == 'violet': r, w = 'butter', 'violet on yellow: opposite hues'
+    elif fam in ('green', 'earth') and h > 70: r, w = 'lilac-sun', 'olive or green on lilac: near-opposite hues, marigold sofa repeats the warm side'
+    elif fam in ('red', 'earth'): r, w = 'sky-pop', 'red, rust or brown on sky blue: opposite temperature'
+    elif L > 66: r, w = 'sunny-coral', 'white or cream on a coral wall: the clothes stay the lightest thing'
+    else: r, w = 'mint-pop', 'black, charcoal or grey on mint with a coral sofa: light wall, so the shoulders hold'
+    return dict(room=r, why=w, outfit=hexs(rgb), family=fam, L=round(L, 1))
+
+
 def separation(bg, a, rgb):
     """L* gap between cloth and the wall around the shoulders. Nine sampled reference pairs: 19 to 80 apart, median 43."""
     k = cv2.dilate(a, np.ones((61, 61), np.uint8)); y0 = int(np.where(a.max(1) > 200)[0].min() + a.shape[0] * 0.2) if (a > 200).any() else 0; m = (k > 200) & (a < 10); m[:y0] = False
@@ -114,7 +128,7 @@ def grab(src, t, w=None, h=None, gray=False):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('src'); p.add_argument('-o', '--out'); p.add_argument('--bg', default='auto'); p.add_argument('--matte'); p.add_argument('--blur', type=float, default=14, help='defocus of your own photo, px on a 1080 frame; 0 leaves it sharp'); p.add_argument('--wrap', type=float, default=0.22); p.add_argument('--drift', type=float, default=0.02, help='slow push on the set over the clip'); p.add_argument('--report', action='store_true'); p.add_argument('--check', type=float); p.add_argument('--crf', type=int, default=16)
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument('src'); p.add_argument('-o', '--out'); p.add_argument('--bg', default='auto'); p.add_argument('--matte'); p.add_argument('--blur', type=float, default=14, help='defocus of your own photo, px on a 1080 frame; 0 leaves it sharp'); p.add_argument('--wrap', type=float, default=0.22); p.add_argument('--drift', type=float, default=0.02, help='slow push on the set over the clip'); p.add_argument('--mood', choices=['ref', 'bright'], default='ref', help='ref: rooms read from the reference reels; bright: the five bright rooms'); p.add_argument('--report', action='store_true'); p.add_argument('--check', type=float); p.add_argument('--crf', type=int, default=16)
     a = p.parse_args(); still = a.src.lower().endswith(IMG)
     if still:
         f = cv2.imread(a.src); H, W = f.shape[:2]; k = min(1.0, 720.0 / min(W, H)); m = MT.RVM(os.cpu_count() or 1); s = cv2.resize(f, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
@@ -131,11 +145,11 @@ def main():
         else:
             if not os.path.exists(mp): subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'matte.py'), a.src, '-o', mp], check=True)
             smp = [(grab(a.src, t, W, H), grab(mp, t, W, H, True)) for t in ts]
-    c = outfit(smp); ch = choose(c); bg = ch['room'] if a.bg == 'auto' else a.bg; ch['used'] = bg
+    c = outfit(smp); ch = (choose_bright if a.mood == 'bright' else choose)(c); bg = ch['room'] if a.bg == 'auto' else a.bg; ch['used'] = bg
     al = smp[0][1]; xs = np.where(al.max(0) > 200)[0]; cx = float(xs.mean()) if len(xs) else W / 2
     B = cv2.GaussianBlur(smp[0][0], (0, 0), 16 * W / 1080) if bg == 'blur' else plate(bg, W, H, cx, a.blur); ch['L_gap'] = separation(B, al, c)
     if ch['L_gap'] is not None and ch['L_gap'] < 20 and a.bg == 'auto':
-        alt = max((n for n in rooms.ROOMS), key=lambda n: separation(plate(n, W, H, cx, 0), al, c) or 0); ch.update(used=alt, why=ch['why'] + f"; but only {ch['L_gap']} L* apart here, so {alt} instead"); B = plate(alt, W, H, cx, 0); ch['L_gap'] = separation(B, al, c)
+        alt = max((n for n in (rooms.BRIGHT if a.mood == 'bright' else [q for q in rooms.ROOMS if q not in rooms.BRIGHT])), key=lambda n: separation(plate(n, W, H, cx, 0), al, c) or 0); ch.update(used=alt, why=ch['why'] + f"; but only {ch['L_gap']} L* apart here, so {alt} instead"); B = plate(alt, W, H, cx, 0); ch['L_gap'] = separation(B, al, c)
     elif ch['L_gap'] is not None and ch['L_gap'] < 20: print(f"note: clothes and wall are only {ch['L_gap']} L* apart; {ch['room']} would separate them better", file=sys.stderr)
     print(json.dumps(ch, indent=1))
     if a.report: return
