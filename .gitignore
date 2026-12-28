@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.raw.wav
+*_qc.jpg
+*.faces.json
+.DS_Store

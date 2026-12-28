@@ -1,0 +1,13 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "dur": 8.4,
+ "look": {"grain": 0.05},
+ "shots": [
+  {"t": 0, "layout": "scene", "scene": "slang", "text": "હાલો", "pair": "sun"},
+  {"t": 0.6, "layout": "scene", "scene": "slang", "text": "चलो", "pair": "milk-red"},
+  {"t": 1.2, "layout": "scene", "scene": "poster", "title": "RAAS\nNIGHT", "kicker": "College garba workshop", "stops": ["#7A0BC0", "#FF2E63", "#FFB01F", "#1A0B3D"]},
+  {"t": 2.9, "layout": "scene", "scene": "slang", "text": "LET'S\nGO", "pair": "ink-lime"},
+  {"t": 3.8, "layout": "scene", "scene": "info", "title": "RAAS NIGHT", "date": null, "time": null, "venue": null, "price": null, "link": null, "foot": "Save this for later", "stops": ["#2A1B8F", "#7A0BC0", "#C2143C", "#0E0838"]}],
+ "audio": {"music": "synth", "bed": {"mood": "bright", "bpm": 128}}
+}

@@ -1,0 +1,23 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "dur": 13.2,
+ "look": {"key_font": "slab", "tag": {"text": "Made from 4 photos", "until": 5.9}, "grain": 0.03, "accent": "#E8A04C"},
+ "captions": [
+  {"mode": "key", "t": 0.25, "end": 1.6, "text": "look up"},
+  {"mode": "key", "t": 1.6, "end": 3.0, "text": "ready to go"},
+  {"mode": "key", "t": 3.4, "end": 4.5, "text": "but coffee first"},
+  {"mode": "key", "t": 4.7, "end": 6.0, "text": "she agrees"}],
+ "shots": [
+  {"t": 0, "layout": "square", "src": {"src": "photos/galaxies.jpg", "zoom": [1.0, 1.5]}},
+  {"t": 1.6, "layout": "square", "src": {"src": "photos/rocket.jpg", "zoom": [1.25, 1.0], "fy": 0.35}},
+  {"t": 3.0, "layout": "square", "src": {"src": "photos/coffee.jpg", "pull": {"z": 2.6, "dur": 0.55}}},
+  {"t": 4.5, "layout": "square", "src": {"src": "photos/cat.jpg", "zoom": [1.0, 1.15], "focus": [0.6, 0.4]}},
+  {"t": 6.0, "layout": "scene", "scene": "counter", "kicker": "This reel uses", "from": 0, "to": 4, "dur": 0.6, "line": "still photos, no footage"},
+  {"t": 7.8, "layout": "scene", "scene": "word", "text": "All from *one file*", "tint": ["#D9482B", "#E8A04C"], "move": "words"},
+  {"t": 9.4, "layout": "card", "src": {"src": "photos/coffee.jpg", "zoom": [1.0, 1.08]}},
+  {"t": 11.0, "layout": "scene", "scene": "endcard", "name": "pro-video-edit", "line": "Photos in, reel out"}],
+ "overlays": [
+  {"type": "nametag", "t": 9.4, "end": 11.0, "text": "Coffee, still hot", "at": [84, 1420]}],
+ "audio": {"music": "synth", "bed": {"mood": "bright", "bpm": 120}, "sfx": "auto"}
+}

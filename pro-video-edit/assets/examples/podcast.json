@@ -1,0 +1,15 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "dur": 12,
+ "captions": [
+  {"mode": "power", "t": 0.0, "end": 2.2, "at2": 0.7, "at3": 1.4, "before": "The first", "word": "mistake", "after": "everyone makes", "color": "guest"},
+  {"mode": "power", "t": 4.0, "end": 6.0, "at2": 4.6, "at3": 5.2, "before": "And it", "word": "failed", "after": "twice", "color": "bad"}],
+ "shots": [
+  {"t": 0, "layout": "full", "src": {"src": "guest.mp4", "in": 61.2, "focus": [0.42, 0.4]}},
+  {"t": 2.4, "layout": "full", "src": {"src": "host.mp4", "in": 63.6, "focus": [0.55, 0.4]}},
+  {"t": 4.0, "layout": "full", "src": {"src": "guest.mp4", "in": 65.2, "focus": [0.42, 0.4], "zoom": [1.12, 1.16]}},
+  {"t": 8.0, "layout": "strip", "src": {"src": "both.mp4", "in": 69.2}}],
+ "overlays": [],
+ "audio": {"voice": "clip_audio.wav", "sfx": "none"}
+}

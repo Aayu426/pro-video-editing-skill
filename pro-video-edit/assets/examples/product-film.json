@@ -1,0 +1,14 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "dur": 12.6,
+ "shots": [
+  {"t": 0, "layout": "scene", "scene": "word", "text": "Meet Aero", "tint": null, "move": "settle"},
+  {"t": 1.2, "layout": "scene", "scene": "word", "text": "*Featherlight*", "tint": "blue", "move": "settle"},
+  {"t": 2.6, "layout": "scene", "scene": "product", "src": "sample-product.png", "pw": 0.5, "from": 2.6, "angle": -8, "turn": -14},
+  {"t": 5.4, "layout": "scene", "scene": "word", "text": "One *charge*, all day", "tint": ["#4A7FB5", "#8FB4DC"], "move": "words"},
+  {"t": 7.0, "layout": "scene", "scene": "set", "color": "#FFC928", "src": "sample-product.png", "ph": 0.42, "text": "Bright", "solids": [["disc", 0.5, 0.8, 0.36], ["ball", 0.16, 0.73, 0.1]]},
+  {"t": 9.4, "layout": "scene", "scene": "word", "text": "wow", "bg": "#000000", "tint": null, "move": "step", "role": "caption2", "wght": 700},
+  {"t": 10.1, "layout": "scene", "scene": "endcard", "name": "Aero", "line": "[DATE]"}],
+ "audio": {"music": "synth", "bed": {"mood": "bright", "bpm": 116}}
+}

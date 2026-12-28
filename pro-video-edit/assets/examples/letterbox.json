@@ -1,0 +1,20 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "look": {"key_font": "caps", "tag": {"text": "The topic", "until": 35}, "grain": 0.04},
+ "presenter": {"src": "cut.mp4", "grade": "warm"},
+ "captions": [
+  {"mode": "key", "t": 6.4, "end": 7.6, "text": "64 GB storage"},
+  {"mode": "key", "t": 14.0, "end": 15.2, "text": "the part name"}],
+ "shots": [
+  {"t": 0, "layout": "square", "src": {"src": "result_first.mp4"}},
+  {"t": 1.2, "layout": "square"},
+  {"t": 3.4, "layout": "square", "src": {"src": "macro.mp4", "in": 2}},
+  {"t": 4.9, "layout": "square"},
+  {"t": 6.4, "layout": "square", "src": {"src": "macro.mp4", "in": 9}},
+  {"t": 7.9, "layout": "square", "src": {"src": "screen.mp4"}, "pip": true},
+  {"t": 12.6, "layout": "square"},
+  {"t": 14.0, "layout": "square", "src": {"src": "hands.mp4", "in": 1}}],
+ "overlays": [],
+ "audio": {"music": "bed.mp3", "sfx": "auto"}
+}

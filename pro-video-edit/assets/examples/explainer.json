@@ -1,0 +1,24 @@
+{
+ "size": [1080, 1920],
+ "fps": 30,
+ "look": {"seam": 1048, "edge": "hard", "caption": "seam-charcoal", "accent": "#E0743C"},
+ "presenter": {"src": "cut_bg.mp4", "matte": "cut_matte.mp4"},
+ "captions": {"words": "cut_words.json", "hook_end": 4.2},
+ "shots": [
+  {"t": 0, "layout": "split", "top": {"src": "the_strange_thing.mp4", "in": 3.2, "zoom": [1.0, 1.06]}},
+  {"t": 1.3, "layout": "split", "top": {"scene": "counter", "kicker": "What is counted", "to": 100, "line": "unit in plain words"}},
+  {"t": 2.9, "layout": "split", "top": {"src": "same_thing_close.mp4", "in": 0.5}},
+  {"t": 4.2, "layout": "card", "src": {"src": "someone_confirms.mp4", "in": 12.0}},
+  {"t": 8.4, "layout": "split", "top": {"scene": "article", "site": "NAME OF THE SITE", "title": "The real headline", "meta": "Section, date", "body": "One or two real sentences from the page. The words you want marked are part of them.", "hot": "The words you want marked"}},
+  {"t": 10.6, "layout": "full"},
+  {"t": 12.4, "layout": "split", "trans": "push", "top": {"scene": "phone", "src": "real_screenshot.png", "kicker": "In the app", "title": "what you see"}},
+  {"t": 14.6, "layout": "full", "trans": "leak"},
+  {"t": 16.2, "layout": "split", "top": {"scene": "compare", "title": "Before and after", "rows": [{"name": "Before", "v": 40, "show": "40 min"}, {"name": "After", "v": 6, "show": "6 min", "win": true}], "source": "where the numbers are from"}},
+  {"t": 18.6, "layout": "full", "z": 1.12}],
+ "overlays": [
+  {"type": "arrow", "t": 0.4, "end": 1.3, "from": [300, 860], "to": [520, 560], "bend": 0.35},
+  {"type": "nametag", "t": 4.2, "end": 8.4, "text": "Real name, role", "at": [84, 1420]},
+  {"type": "chapter", "t": 14.6, "end": 16.2, "n": 1, "label": "First thing"},
+  {"type": "follow", "t": 18.8, "handle": "the_real_handle", "photo": "profile.jpg"}],
+ "audio": {"music": "bed.mp3", "music_db": -21, "duck_db": -8, "sfx": "auto", "target": -14, "sfx_only": "sfx.wav"}
+}

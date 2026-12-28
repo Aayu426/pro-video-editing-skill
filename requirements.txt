@@ -1,0 +1,12 @@
+# render, plan, study, check
+numpy
+scipy
+opencv-python-headless
+pillow
+cairocffi
+fonttools
+# cut-out and background
+onnxruntime
+# speech to text
+sherpa-onnx
+soundfile
