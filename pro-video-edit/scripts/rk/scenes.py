@@ -43,6 +43,11 @@ def tech_bg(w, h, base='#0D0E13', glow='#5A2A16', grid=164, glow_at=(1.0, 0.0)):
     return f
 
 
+def look_bg(w, h, s):
+    """The tech card ground; `base` and `glow` give it brighter colours (e.g. indigo with a pink glow) for happy or launch reels."""
+    return tech_bg(w, h, s.get('base', '#0D0E13'), s.get('glow', '#5A2A16'))
+
+
 class Scene:
     def __init__(self, w, h, s):
         self.w, self.h, self.s = w, h, s; self.build(s)
@@ -62,7 +67,7 @@ class Counter(Scene):
     """Kicker, big number that counts, one line under it, live waveform. 80 px margins, number 210 px."""
 
     def build(self, s):
-        self.bg = tech_bg(self.w, self.h); r = np.random.default_rng(3); n = 120; self.wave = r.uniform(0.25, 1, n) * np.where(np.arange(n) % 2, 1, -1)
+        self.bg = look_bg(self.w, self.h, s); r = np.random.default_rng(3); n = 120; self.wave = r.uniform(0.25, 1, n) * np.where(np.arange(n) % 2, 1, -1)
 
     def frame(self, t):
         s = self.s; f = self.bg.copy(); a, b = s.get('from', 0), s['to']; d = s.get('dur', 1.0); v = a + (b - a) * E.lin(t / d); y0 = s.get('y', self.h * 0.42)
@@ -72,7 +77,7 @@ class Counter(Scene):
         if s.get('wave', True):
             y = y0 + 290; n = len(self.wave); xs = np.linspace(80, self.w - 80, n); k = int(min(n, max(2, n * t / 0.8))); amp = 16 + 26 * np.linspace(0, 1, n) ** 2; ys = y + self.wave * amp * (0.8 + 0.2 * np.sin(np.arange(n) * 0.5 + t * 20))
             cv2.polylines(f, [np.round(np.stack([xs[:k], ys[:k]], 1) * 16).astype(np.int32)], False, (245, 245, 245), 3, cv2.LINE_AA, 4)
-            for i in range(3, k, 6): cv2.circle(f, (int(xs[i]), int(ys[i])), 4, bgr('#E0743C'), -1, cv2.LINE_AA)
+            for i in range(3, k, 6): cv2.circle(f, (int(xs[i]), int(ys[i])), 4, bgr(s.get('accent', '#E0743C')), -1, cv2.LINE_AA)
         return f
 
 
@@ -101,7 +106,7 @@ class Phone(Scene):
     """A phone holding a screenshot, on the tech background or a colour; tilt and float are optional."""
 
     def build(self, s):
-        self.bg = tech_bg(self.w, self.h) if s.get('bg', 'tech') == 'tech' else np.full((self.h, self.w, 3), bgr(s['bg']), np.uint8)
+        self.bg = look_bg(self.w, self.h, s) if s.get('bg', 'tech') == 'tech' else np.full((self.h, self.w, 3), bgr(s['bg']), np.uint8)
         ph = s.get('ph', self.h * (0.60 if s.get('title') else 0.82)); pw = ph * 0.487; r = pw * 0.135; b = pw * 0.028
         sp, m = T.box(pw, ph, r, '#0A0A0C', '#4A4B50', 3, drop=(34, 0.5, 18)); scr = load_rgba(s['src'], w=int(pw - 2 * b)); hh = int(ph - 2 * b); scr = scr[:hh]
         if scr.shape[0] < hh: scr = cv2.copyMakeBorder(scr, 0, hh - scr.shape[0], 0, 0, cv2.BORDER_REPLICATE)
@@ -136,7 +141,7 @@ class Compare(Scene):
     """Two or three labelled bars that grow; the winner is in the accent colour. Values come from the edit file."""
 
     def frame(self, t):
-        s = self.s; f = tech_bg(self.w, self.h) if not hasattr(self, 'bg') else self.bg.copy(); self.bg = f.copy() if not hasattr(self, 'bg') else self.bg; rows = s['rows']; top = max(abs(r['v']) for r in rows); y = self.h * 0.30; W = self.w - 160
+        s = self.s; f = look_bg(self.w, self.h, s) if not hasattr(self, 'bg') else self.bg.copy(); self.bg = f.copy() if not hasattr(self, 'bg') else self.bg; rows = s['rows']; top = max(abs(r['v']) for r in rows); y = self.h * 0.30; W = self.w - 160
         if s.get('title'): self.text(f, s['title'], 80, y - 90, 'uibold', 50, '#F7F8FC', 1, -0.025)
         for i, r in enumerate(rows):
             p = E.out5((t - 0.12 * i) / 0.7); yy = y + i * 172; w = max(8, W * abs(r['v']) / top * p); col = s.get('accent', '#C9FF0D') if r.get('win') else '#3A3D47'

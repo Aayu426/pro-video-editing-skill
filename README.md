@@ -139,7 +139,7 @@ Cuts on the beat, local-language words in strong colours, and no clip used twice
 
 `bg_replace.py` cuts the person out, finds the main colour of the clothes, and picks a room where they stand out.
 
-![One frame in six rooms](pro-video-edit/assets/style-refs/09-set-from-clothes.jpg)
+![The same frame in the bright rooms](pro-video-edit/assets/style-refs/09-set-from-clothes.jpg)
 
 | Clothes | Room it picks |
 |---|---|
@@ -151,6 +151,21 @@ Cuts on the beat, local-language words in strong colours, and no clip used twice
 | Rust, brown, olive, green, violet | khaki wall in lamp light |
 
 If the clothes and the wall turn out too similar in brightness, it switches to the room with the biggest difference. You can also pass your own photo of a room with `--bg room.jpg`.
+
+For happy reels, launches and fests, add `--mood bright`. It picks one of five bright rooms instead, with the wall in the colour opposite the clothes:
+
+| Clothes | Bright room |
+|---|---|
+| Navy, blue, violet | `butter`: butter-yellow wall, terracotta shelf |
+| Olive, khaki, green | `lilac-sun`: lilac wall, marigold sofa |
+| Red, rust, brown | `sky-pop`: sky-blue wall, sunflower shelf |
+| White, cream | `sunny-coral`: coral wall, teal sofa |
+| Black, charcoal, grey | `mint-pop`: mint wall, coral sofa |
+
+```bash
+python scripts/bg_replace.py talk.mp4 --mood bright --report
+python scripts/bg_replace.py talk.mp4 --mood bright -o talk_bg.mp4
+```
 
 ## The edit file
 
@@ -234,7 +249,7 @@ Get permission before you edit other people's footage or clip their podcast. Don
 | Cat photo | Stefan van der Walt | CC0 |
 | Rocket photo | SpaceX | public domain |
 | Galaxies photo | NASA, Hubble | public domain |
-| People and office footage | [Intel sample videos](https://github.com/intel-iot-devkit/sample-videos); cropped, graded, background replaced, graphics and a computer voice added | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| People and office footage | [Intel sample videos](https://github.com/intel-iot-devkit/sample-videos) (the smiling parts of the head-pose clips, played forward then back); cropped, graded, background replaced, graphics and a computer voice added | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Fonts | listed in [`FONTS.md`](pro-video-edit/assets/fonts/FONTS.md) | SIL Open Font License 1.1 |
 | Face finder (YuNet) | [OpenCV Zoo](https://github.com/opencv/opencv_zoo) | MIT |
 | Cut-out model (Robust Video Matting) | downloaded on first use, not included | GPL-3.0 |

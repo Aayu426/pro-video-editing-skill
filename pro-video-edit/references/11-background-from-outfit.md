@@ -27,9 +27,22 @@ For a messy or plain room, for clips from different days that must look like one
 If cloth and wall end up under 20 L* apart, it takes the room with the largest gap and says so. `slate` is there for a cool look on request. The mapping for colours the
 references do not wear (green, mustard, grey, black) is judgement.
 
+## The bright rooms: `--mood bright`
+The reference sets are warm and quiet. For a happy reel, a launch or a fest the user may want colour instead. `--mood bright` picks from five bright rooms: one loud
+but light wall in the hue opposite the clothes, one accent in the clothes' own family, fresh green plants, daylight, a softer vignette.
+| Clothes | Set | Why |
+|---|---|---|
+| Navy, blue, violet | `butter` | opposite hues, the person comes forward |
+| Olive, khaki, green | `lilac-sun` | near-opposites; the marigold sofa repeats the warm side |
+| Red, rust, brown | `sky-pop` | opposite temperature |
+| White, cream, pale | `sunny-coral` | the clothes stay the lightest thing |
+| Black, charcoal, grey | `mint-pop` | a light wall holds dark shoulders |
+The same 20 L* check runs, among the bright rooms only. Pair a bright room with the `sunny` presenter grade and, for cards, a bright tech ground
+(`"base": "#2A1A72", "glow": "#FF4FA0"`) and an accent taken from the room (the marigold `#FFB340` with `lilac-sun`).
+
 ## Do it
 ```bash
-python scripts/bg_replace.py talk.mp4 --report                 # cloth, set, reason, gap
+python scripts/bg_replace.py talk.mp4 --report                 # cloth, set, reason, gap (add --mood bright for the bright rooms)
 python scripts/bg_replace.py talk.mp4 --check 3.0 -o check.jpg  # before and after of one frame: look at hair, shoulders, hands
 python scripts/bg_replace.py talk.mp4 -o talk_bg.mp4            # whole clip; also leaves talk_matte.mp4 for `behind: true`
 python scripts/bg_replace.py photo.jpg -o photo_bg.jpg          # stills work too
@@ -38,7 +51,7 @@ python scripts/bg_replace.py photo.jpg -o photo_bg.jpg          # stills work to
 second, compositing about 8. Run long clips after `tighten`, never before.
 
 ## Better than the drawn rooms: a real or generated photo
-The six built-in rooms are painted by code and shown out of focus. They pass behind a person in a reel; they are not photographs. For a hero video, use a photo of a real
+The eleven built-in rooms are painted by code and shown out of focus. They pass behind a person in a reel; they are not photographs. For a hero video, use a photo of a real
 room, or an image model with:
 "Empty cosy home studio, no people, vertical 9:16, camera at chest height, background softly out of focus. Walls {hex and name}, oak shelves, one linen
 floor lamp on the {left/right} glowing warm, soft window light from the same side, one green plant, one small object in {accent}. Muted, natural, no text, no logos."

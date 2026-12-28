@@ -44,12 +44,13 @@ The speaker is framed on the face by itself (each shot separately). `cx` 0.4 mov
 Grades: none, warm, cool, punch, dim, mono-dim, or any ffmpeg filter string. `{"need": "what to find"}` is an empty slot: a grey card in drafts, refused in a final.
 
 ## scenes
+`counter`, `compare` and `phone` sit on the dark tech ground; `base` and `glow` (hex) recolour it, e.g. `"base": "#2A1A72", "glow": "#FF4FA0"` for a bright reel.
 | Scene | Needs | Use for |
 |---|---|---|
-| `counter` | `to`, `line`; `from kicker pre post dec dur wave` | a number that is said |
+| `counter` | `to`, `line`; `from kicker pre post dec dur wave base glow` | a number that is said |
 | `article` | `title body hot`; `site meta dark` | a source, re-set with its real words; `hot` gets the inverted marker |
 | `phone` | `src` screenshot; `title kicker angle bg` | app screens |
-| `compare` | `rows: [{name, v, show, win}]`; `title source` | two or three real values |
+| `compare` | `rows: [{name, v, show, win}]`; `title source base glow` | two or three real values |
 | `year` | `text`; `src` object PNG | dates, prices |
 | `word` | `text` with `*tinted words*`, `move` settle/words/unfold/step, `tint` violet/blue/green/lineup/sky/ink or a list of hex; `bg` | launch films |
 | `product` | `src` PNG with alpha; `pw from focus angle turn title kicker bg` | hero shot that falls back from macro |

@@ -17,7 +17,14 @@ ROOMS = {
     'amber-lamp': dict(wall=('#C79A5C', '#7E5F38'), wood='#2A2320', light='#FFCE82', lamp=(0.13, 0.24), leaf='#6F7044', cloth='#B9B3A6', note='khaki wall lit by a fabric lamp, dark door on the right, tiny string lights'),
     'cream-soft': dict(wall=('#EFE6D9', '#D8C6AE'), wood='#C39C70', light='#FFF6E6', lamp=(0.88, 0.26), leaf='#6E7F58', cloth='#C7B8A4', note='plain warm wall, one plant, soft lamp'),
     'slate': dict(wall=('#4A535E', '#262C33'), wood='#565046', light='#DDEBFF', lamp=(0.12, 0.16), leaf='#54705C', cloth='#39434E', note='blue-grey studio, cool window light'),
+    # bright sets: one loud wall, one opposite accent, fresh green, daylight. Built on the oak-day and cream-soft layouts.
+    'butter': dict(layout='oak-day', wall=('#FFE58A', '#F7C948'), wood='#E07A5F', light='#FFFBEA', lamp=None, leaf='#2F9E5B', cloth='#3D7BF5', seat='#F4A261', books=('#3D7BF5', '#E07A5F', '#FFFFFF', '#2A9D8F', '#F28482', '#264653'), note='butter-yellow wall, terracotta shelf, blue accents: for navy and blue clothes'),
+    'sunny-coral': dict(layout='cream-soft', wall=('#FFC2A8', '#FF9472'), wood='#F6E7CF', light='#FFF6EC', lamp=(0.88, 0.26), leaf='#2E9E6A', cloth='#1FA7A0', seat='#1FA7A0', note='coral wall, teal sofa, cream frame: for blue, white and black'),
+    'mint-pop': dict(layout='oak-day', wall=('#C6F1E0', '#8EDBC0'), wood='#F2B33D', light='#F6FFFB', lamp=None, leaf='#1F8A4C', cloth='#FF6F59', seat='#FF8A66', books=('#FF6F59', '#F2B33D', '#FFFFFF', '#3D5A80', '#EE6C4D', '#F7B2BD'), note='mint wall, mustard shelf, coral sofa: for red, rust, navy and black'),
+    'lilac-sun': dict(layout='cream-soft', wall=('#E4DAFF', '#B9A6F5'), wood='#FFC15E', light='#FFFAF0', lamp=(0.88, 0.26), leaf='#3BAA6E', cloth='#FFB340', seat='#FFB340', note='lilac wall, marigold sofa: for olive, khaki and green, its near opposite'),
+    'sky-pop': dict(layout='oak-day', wall=('#CDEBFF', '#8CCBF7'), wood='#FFCF40', light='#FFFFFF', lamp=None, leaf='#2E9E5B', cloth='#FF7AA2', seat='#FFCF40', books=('#FF7AA2', '#FFCF40', '#FFFFFF', '#2EC4B6', '#FF9F1C', '#3A86FF'), note='sky-blue wall, sunflower shelf, pink accents: for orange, brown, black and charcoal'),
 }
+BRIGHT = ('butter', 'sunny-coral', 'mint-pop', 'lilac-sun', 'sky-pop')
 
 
 def _f(c): r, g, b, _ = T.rgba(c); return r / 255, g / 255, b / 255
@@ -29,7 +36,7 @@ def _mix(a, b, k):
 
 def draw(name, W, H, seed=4, blur=1.0, dim=1.0, over=None):
     """BGR uint8 room at W x H, defocused as if shot at f/2 from two metres."""
-    R = over or ROOMS[name]; r = np.random.default_rng(seed); s, c = T.surface(W, H); u = min(W, H * 0.60)  # furniture is sized from the height, so a wide frame shows more room, not bigger chairs
+    R = over or ROOMS[name]; name = R.get('layout', name); r = np.random.default_rng(seed); s, c = T.surface(W, H); u = min(W, H * 0.60)  # furniture is sized from the height, so a wide frame shows more room, not bigger chairs
     g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, *_f(R['wall'][0])); g.add_color_stop_rgb(1, *_f(R['wall'][1])); c.rectangle(0, 0, W, H); c.set_source(g); c.fill()
     if name == 'night-brick':
         bh = H * 0.030
@@ -45,7 +52,7 @@ def draw(name, W, H, seed=4, blur=1.0, dim=1.0, over=None):
             while x < sx + sw - u * 0.03:
                 k = r.random()
                 if k < 0.62:   # books
-                    w = r.uniform(0.010, 0.022) * u; h = r.uniform(0.045, 0.085) * H; col = _mix(['#C9B08A', '#8C5A3C', '#E5DCCB', '#5B6B70', '#A34E3A', '#2E3440'][r.integers(6)], R['wall'][1], 0.25); c.rectangle(x, y * H - h, w, h); c.set_source_rgb(*col); c.fill(); x += w + 1
+                    w = r.uniform(0.010, 0.022) * u; h = r.uniform(0.045, 0.085) * H; col = _mix(list(R.get('books', ('#C9B08A', '#8C5A3C', '#E5DCCB', '#5B6B70', '#A34E3A', '#2E3440')))[r.integers(6)], R['wall'][1], 0.12 if 'books' in R else 0.25); c.rectangle(x, y * H - h, w, h); c.set_source_rgb(*col); c.fill(); x += w + 1
                 elif k < 0.76:  # vase
                     q = r.uniform(0.018, 0.03) * u; c.arc(x + q, y * H - q, q, 0, 7); c.set_source_rgb(*_mix('#EFE7DA', R['wood'], r.uniform(0, 0.5))); c.fill(); x += 2.4 * q
                 else: x += r.uniform(0.02, 0.05) * u
@@ -64,7 +71,7 @@ def draw(name, W, H, seed=4, blur=1.0, dim=1.0, over=None):
             a = -math.pi / 2 + float(np.clip(r.normal(lean, 0.62), -1.35, 1.35)); L = u * k * r.uniform(0.10, 0.26); x1, y1 = px + math.cos(a) * L, py + math.sin(a) * L; n = np.array([-math.sin(a), math.cos(a)]) * L * 0.16; c.move_to(px, py); c.curve_to(px + (x1 - px) * .4 + n[0], py + (y1 - py) * .4 + n[1], x1 + n[0] * .5, y1 + n[1] * .5, x1, y1); c.curve_to(x1 - n[0] * .5, y1 - n[1] * .5, px + (x1 - px) * .4 - n[0], py + (y1 - py) * .4 - n[1], px, py); c.set_source_rgb(*_mix(R['leaf'], '#FFFFFF' if r.random() > .5 else '#12180C', r.uniform(0, 0.32))); c.fill()
     plant(*{'oak-day': (0.12 * W, 0.50 * H, 1.25), 'night-brick': (0.10 * W, 0.56 * H, 1.0), 'burgundy': (0.80 * W, 0.235 * H, 0.55), 'amber-lamp': (0.44 * W, 0.62 * H, 0.45), 'cream-soft': (0.10 * W, 0.56 * H, 1.35), 'slate': (0.86 * W, 0.56 * H, 1.1)}.get(name, (0.12 * W, 0.55 * H, 1.0)))
     # sofa or chair behind the shoulders, desk edge at the foot
-    seat = {'night-brick': '#7A4730', 'oak-day': '#CDBBA2', 'cream-soft': '#D9CBB6', 'burgundy': '#7A5A50', 'amber-lamp': '#A39D92', 'slate': '#525B66'}[name if name in ROOMS else 'cream-soft']; X = W * 0.5 + u * 0.04; T.rrect(c, X, H * 0.45, u * 0.42, H * 0.75, u * 0.15); g = cairo.LinearGradient(X, 0, X + u * 0.44, 0); g.add_color_stop_rgb(0, *_mix(seat, '#000000', 0.22)); g.add_color_stop_rgb(0.7, *_f(seat)); g.add_color_stop_rgb(1, *_mix(seat, '#000000', 0.32)); c.set_source(g); c.fill()
+    seat = R.get('seat') or {'night-brick': '#7A4730', 'oak-day': '#CDBBA2', 'cream-soft': '#D9CBB6', 'burgundy': '#7A5A50', 'amber-lamp': '#A39D92', 'slate': '#525B66'}[name if name in ROOMS else 'cream-soft']; X = W * 0.5 + u * 0.04; T.rrect(c, X, H * 0.45, u * 0.42, H * 0.75, u * 0.15); g = cairo.LinearGradient(X, 0, X + u * 0.44, 0); g.add_color_stop_rgb(0, *_mix(seat, '#000000', 0.22)); g.add_color_stop_rgb(0.7, *_f(seat)); g.add_color_stop_rgb(1, *_mix(seat, '#000000', 0.32)); c.set_source(g); c.fill()
     if name in ('burgundy', 'amber-lamp'): T.rrect(c, -u * 0.08, H * 0.60, u * 0.38, H * 0.55, u * 0.06); c.set_source_rgb(*_mix(R['cloth'], '#000000', 0.12)); c.fill(); T.rrect(c, -u * 0.05, H * 0.575, u * 0.27, H * 0.12, u * 0.05); c.set_source_rgb(*_f(R['cloth'])); c.fill()  # sofa arm and cushion
     if R['lamp']:   # shade and stand, drawn sharp; its glow is added after the blur
         x, y = R['lamp'][0] * W, R['lamp'][1] * H; c.rectangle(x - u * .006, y, u * .012, H * 0.5); c.set_source_rgb(*_mix(R['wood'], '#000000', 0.4)); c.fill(); c.move_to(x - u * .075, y - H * .035); c.line_to(x + u * .075, y - H * .035); c.line_to(x + u * .105, y + H * .035); c.line_to(x - u * .105, y + H * .035); c.close_path(); g = cairo.LinearGradient(0, y - H * .04, 0, y + H * .04); g.add_color_stop_rgb(0, *_mix(R['light'], '#C98A46', 0.25)); g.add_color_stop_rgb(1, *_mix(R['light'], '#FFFFFF', 0.45)); c.set_source(g); c.fill()
@@ -79,5 +86,5 @@ def draw(name, W, H, seed=4, blur=1.0, dim=1.0, over=None):
         lx, ly = R['lamp']; d2 = ((xx - lx) * W / H * 1.0) ** 2 + (yy - ly) ** 2; k_ = 0.34 if name == 'cream-soft' else 0.7 if name == 'slate' else 1.0; lin += L * k_ * (0.55 * np.exp(-d2 / 0.022) + 0.16 * np.exp(-d2 / 0.14))[..., None]
     elif not over:
         lin += L * (0.20 * np.exp(-(((xx - 1.05) / 0.55) ** 2 + ((yy - 0.25) / 0.45) ** 2)))[..., None]
-    v = 1 - 0.36 * np.clip(((xx - 0.5) / (0.72 if W <= H else 0.82)) ** 2 + ((yy - 0.46) / 0.70) ** 2, 0, 1.4)[..., None]; out = np.clip(lin * v * dim, 0, 1) ** (1 / 2.2) * 255
+    v = 1 - (0.16 if 'books' in R or R.get('seat') else 0.36) * np.clip(((xx - 0.5) / (0.72 if W <= H else 0.82)) ** 2 + ((yy - 0.46) / 0.70) ** 2, 0, 1.4)[..., None]; out = np.clip(lin * v * dim, 0, 1) ** (1 / 2.2) * 255
     return cv2.resize(out.astype(np.uint8), (W, H), interpolation=cv2.INTER_CUBIC)

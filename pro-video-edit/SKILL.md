@@ -32,7 +32,7 @@ visible slot. Never invent a handle, price, date, quote, number or screenshot.**
 ## 2. Work in this order
 1. **Look.** `study.py` on every clip, then look at the sheet. Note light, clothes, eye line, the best three moments.
 2. **Listen.** `transcribe.py`, then read the words and correct names and numbers. Cut pauses with `plan.py tighten`.
-3. **Set.** Only if the room hurts the video: `bg_replace.py --report`, `--check`, then the clip.
+3. **Set.** Only if the room hurts the video: `bg_replace.py --report`, `--check`, then the clip. `--mood bright` for happy reels, launches and fests.
 4. **Plan.** `plan.py draft` (speech) or `plan.py montage` (song and clips) writes the first `edit.json`. Now edit it like an editor: which picture proves this sentence?
    where does the thought turn? Fill every `need` slot with real material.
 5. **Stills before video.** `reel.py edit.json --stills …` for the hook, one of each layout, every card. Look at them at full size and at a quarter.
@@ -100,5 +100,5 @@ All but the event row are measured; that one comes from the user's own feedback.
 ## Known limits
 - Speech was tested on English. Hindi, Hinglish and Gujarati use a second model that has not been tried with this kit: check every word, or ask the user for the script.
 - The effect sounds were checked by level and spectrum, not by ear. Listen before sending, or use the user's own.
-- The six drawn rooms are simple and out of focus. A photo of a real room looks better in a hero video.
+- The eleven drawn rooms are simple and out of focus. A photo of a real room looks better in a hero video.
 - Two typefaces stand in for ones that are not free to use (the serif italic, and the sans in white product films), so type is close to the references, not equal.
